@@ -389,6 +389,15 @@
     .page-head { padding-top: 170px; }
     .breadcrumb { top: 115px; }
   }
+.folioList{margin:0 0 5rem;border-top:1px solid var(--ink)}
+.folioList .folio{display:grid;grid-template-columns:6rem 1fr auto;align-items:center;gap:1rem;padding:1.4rem .4rem;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--rule-ink);transition:background .2s}
+.folio span{font:500 .83rem monospace;color:var(--ox)}
+.folio strong{font:400 clamp(1.45rem,3vw,2.45rem) Fraunces,serif}
+.folio small{display:block;margin-top:.4rem;font:1rem/1.5 Georgia,serif}
+.folio:hover,.folio:focus-visible{background:var(--cream-soft)}
+.folio:hover strong,.folio:focus-visible strong{color:var(--ox)}
+.folio,.score-card{scroll-margin-top:6rem}
+@media(max-width:700px){.folioList .folio{grid-template-columns:1fr;gap:.6rem}}
 </style>
 </head>
 <body>
@@ -431,7 +440,7 @@
       <span class="one">Sheet</span>
       <span class="two">Music<span class="amp">.</span></span>
     </h1>
-    <p class="ph-lead">Downloadable PDF editions, <em>for study and performance.</em> Full scores with performance notes and catalogue.</p>
+    <p class="ph-lead">Downloadable PDF editions, <em>for study and performance.</em> The first three PDFs open in Google Drive.</p>
   </div>
 </header>
 
@@ -440,11 +449,15 @@
   <div class="scores-inner">
     <div class="scores-count-row reveal">
       <div class="label">The Editions</div>
-      <h2>Available scores,<br>as they're engraved.</h2>
-      <div class="note">02 Available &middot; More in Engraving</div>
+      <h2>Five scores.<br><em>Where to listen.</em></h2>
+      <div class="note">05 Available &middot; More in Engraving</div>
     </div>
 
-    <div class="scores-stream">
+    <div role="navigation" aria-label="Score index" class="folioList"><a class="folio" id="op12" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1PY6ipbgnVKcIspYc8rM5Zu4QSHtxBVLj/view"><span>Op. XII</span><div><strong>Barcarolle in E major</strong><small>Listen for the low octaves as the boat comes to rest.</small></div><span>Open PDF ↗ · 5 pages</span></a>
+<a class="folio" id="op11" target="_blank" rel="noopener" href="https://drive.google.com/file/d/12594iGyTKKrZXNp5PgqVJ-VfDDBj0qU7/view"><span>Op. XI</span><div><strong>Allegro in D minor</strong><small>Follow the flute and oboe into the final chords.</small></div><span>Open PDF ↗ · 16 pages</span></a>
+<a class="folio" id="op10" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1hxgKhqDS4FuOghQQMe3N4xrtts2l-SoO/view"><span>Op. X</span><div><strong>Symphonic Poem No. 2</strong><small>Two acoustic guitars among the strings. Watch where the cymbals enter.</small></div><span>Open PDF ↗ · 8 pages</span></a>
+<a class="folio"  href="#op9"><span>Op. IX</span><div><strong>String Quartet No. 4</strong><small>Follow the conversation between second violin and viola.</small></div><span>View edition ↓</span></a>
+<a class="folio"  href="#op7"><span>Op. VII</span><div><strong>String Quartet No. 3</strong><small>Four movements, from <i>Visione</i> to <i>Dal silenzio, luce</i>.</small></div><span>View edition ↓</span></a></div><div class="scores-stream">
       <article class="score-card reveal" id="op9">
         <div class="score-preview" aria-hidden="true">
           <div class="ps-fold"></div>
