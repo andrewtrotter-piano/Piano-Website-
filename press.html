@@ -304,7 +304,12 @@
     header.press-hero { padding: 160px 24px 64px; }
   }
 </style>
-</head>
+<style>
+.press-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.press-actions a,.press-actions button{display:inline-flex;align-items:center;min-height:46px;border:1px solid currentColor;background:transparent;color:inherit;padding:10px 16px;font:16px Georgia,serif;cursor:pointer;text-decoration:none}
+.press-actions>*:hover{box-shadow:inset 0 0 0 1px currentColor}
+@media print{nav,footer,.press-actions{display:none!important}body,body *{background:white!important;color:black!important;position:static!important}header.press-hero,body section{padding:10pt 0!important}body .facts-image{display:none}body .facts-grid{display:block}body p,body li{font:11pt/1.4 Georgia,serif}h2{break-after:avoid}}
+</style></head>
 <body>
 
 <nav>
@@ -323,6 +328,11 @@
   <div class="section-label">Press Kit</div>
   <h1>Press</h1>
   <p>Bios, photo, key facts, and contact information for press, sync licensing, and booking inquiries.</p>
+<div class="press-actions">
+<a href="andrew-portrait.jpg" download="Andrew-Trotter.jpg">Download portrait (JPG)</a>
+<button type="button" id="kit">Download press kit (TXT)</button>
+<button type="button" onclick="window.print()">Print / Save as PDF</button>
+</div>
 </header>
 
 <section class="facts-block">
@@ -336,7 +346,7 @@
           <li><span class="label">Name</span><span>Andrew Trotter</span></li>
           <li><span class="label">Role</span><span>Composer &amp; Pianist</span></li>
           <li><span class="label">Based</span><span>Suwanee, Georgia</span></li>
-          <li><span class="label">Catalog</span><span>Orchestral and solo piano</span></li>
+          <li><span class="label">Catalog</span><span>Orchestral, chamber and solo piano</span></li>
           <li><span class="label">Releases</span><span>Symphony, ballet, sacred collection, and solo piano</span></li>
           <li><span class="label">Awards</span><span>1st place — Georgia Music Festival<br>2nd place — Bob Jones University piano competition</span></li>
           <li><span class="label">Press contact</span><span><a href="mailto:actrotter0709@gmail.com">actrotter0709@gmail.com</a></span></li>
@@ -447,5 +457,15 @@
   </div>
 </footer>
 
-</body>
+<script>
+document.getElementById('kit').onclick=function(){
+ const parts=['Andrew Trotter | Press kit','https://andrewtrottermusic.com/press.html','Portrait: https://andrewtrottermusic.com/andrew-portrait.jpg'];
+ document.querySelectorAll('.facts-list li,.bio-block h2,.bio-block p').forEach(function(el){
+ parts.push(el.matches('li')?Array.from(el.children).map(function(span){return span.innerText}).join(' · '):el.innerText)
+ });
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([parts.join('\n\n')],{type:'text/plain;charset=utf-8'}));
+ a.download='Andrew-Trotter-Press-Kit.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},30000)
+}
+</script></body>
 </html>
